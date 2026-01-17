@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Valley Kickoff Soccer</title>
+  <meta name="description" content="Valley Kickoff Soccer — team training, private lessons, and party services." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky navigation -->
+  <header class="topbar" role="banner">
+    <div class="brand">Valley Kickoff Soccer</div>
+    <nav class="nav" aria-label="Primary">
+      <a href="#home">Home</a>
+      <a href="#programs">Programs</a>
+      <a href="#locations">Locations</a>
+      <a href="#parties">Party Services</a>
+      <a href="#register">Register</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="cta" href="#register">Join Now</a>
+  </header>
+
+  <main>
+    <!-- HOME (Canva image) -->
+    <section id="home" class="section">
+      <div class="image-wrap">
+        <img src="assets/images/home.png" alt="Valley Kickoff Soccer" loading="eager" />
+        <!-- Optional: make the main hero area clickable to register -->
+        <a class="hotspot" href="#register" aria-label="Go to registration" style="left: 78%; top: 6%; width: 18%; height: 10%;"></a>
+      </div>
+    </section>
+
+    <!-- PROGRAMS (Canva image) -->
+    <section id="programs" class="section">
+      <div class="image-wrap">
+        <img src="assets/images/programs.png" alt="Programs" loading="lazy" />
+
+        <!-- Hotspot: MORE INFO button on the Events/Parties card -->
+        <button class="hotspot-btn" type="button" aria-label="More info about party services"
+          style="left: 74%; top: 82%; width: 18%; height: 10%;"
+          onclick="openPartyDetails()">
+        </button>
+      </div>
+
+      <!-- EASY EDIT (optional): keep key text editable/searchable below the image -->
+      <div class="editable" aria-label="Quick editable info">
+        <div class="editable-inner">
+          <p><strong>Team Training:</strong> First lesson free. $120/month or $20 per lesson.</p>
+          <p><strong>Private Lessons:</strong> $35–$100 per hour. Call (818) 602-5046 for an estimate.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOCATIONS (Canva image) -->
+    <section id="locations" class="section">
+      <div class="image-wrap">
+        <img src="assets/images/locations.png" alt="Our Locations" loading="lazy" />
+
+        <!-- Hotspots: GET DIRECTIONS buttons -->
+        <a class="hotspot" target="_blank" rel="noopener" aria-label="Get directions to Reseda location"
+           href="https://www.google.com/maps/search/?api=1&query=Randal%20D.%20Simmons%20Park%206731%20Wilbur%20Ave%2C%20Reseda%2C%20CA%2091335"
+           style="left: 10%; top: 77%; width: 23%; height: 16%;"></a>
+
+        <a class="hotspot" target="_blank" rel="noopener" aria-label="Get directions to Valley Glen location"
+           href="https://www.google.com/maps/search/?api=1&query=Valley%20Glen%20Community%20Park%206150%20Atoll%20Ave%2C%20Van%20Nuys%2C%20CA%2091436"
+           style="left: 38.5%; top: 77%; width: 23%; height: 16%;"></a>
+
+        <a class="hotspot" target="_blank" rel="noopener" aria-label="Get directions to West Hills location"
+           href="https://www.google.com/maps/search/?api=1&query=Taxco%20Trails%20Park%2023367%20Ingomar%20St%2C%20West%20Hills%2C%20CA%2091304"
+           style="left: 67%; top: 77%; width: 23%; height: 16%;"></a>
+      </div>
+    </section>
+
+    <!-- PARTY SERVICES (summary image) -->
+    <section id="parties" class="section">
+      <div class="image-wrap">
+        <img src="assets/images/party-summary.png" alt="Party Services packages" loading="lazy" />
+      </div>
+
+      <div class="actions">
+        <button class="primary-btn" type="button" onclick="openPartyDetails()">More Info</button>
+      </div>
+
+      <!-- PARTY DETAILS (hidden until More Info) -->
+      <section id="party-details" class="section details" aria-label="Party Services details" hidden>
+        <div class="image-wrap">
+          <img src="assets/images/party-details.png" alt="Party Services add-ons and booking details" loading="lazy" />
+        </div>
+        <div class="actions">
+          <button class="secondary-btn" type="button" onclick="closePartyDetails()">Hide Details</button>
+        </div>
+      </section>
+    </section>
+
+    <!-- REGISTER (Canva image + embedded Google Form) -->
+    <section id="register" class="section">
+      <div class="image-wrap">
+        <img src="assets/images/register.png" alt="Register" loading="lazy" />
+      </div>
+
+      <div class="form-wrap" aria-label="Registration form">
+        <!-- If you ever swap forms later, replace the src URL below. -->
+        <iframe
+          title="Valley Kickoff Soccer Registration"
+          src="https://docs.google.com/forms/d/e/1FAIpQLScMsJfGq3RPFPrgS0jruLajd0TbKtbwtZ2uhNJ8_Z-GZVc1eg/viewform?embedded=true"
+          frameborder="0"
+          marginheight="0"
+          marginwidth="0"
+          loading="lazy">
+          Loading…
+        </iframe>
+      </div>
+    </section>
+
+    <!-- CONTACT (Canva image) -->
+    <section id="contact" class="section">
+      <div class="image-wrap">
+        <img src="assets/images/contact.png" alt="Contact us" loading="lazy" />
+
+        <!-- Optional hotspots (adjust as needed) -->
+        <a class="hotspot" aria-label="Call Valley Kickoff Soccer" href="tel:+18186025046"
+           style="left: 10%; top: 78%; width: 35%; height: 10%;"></a>
+        <a class="hotspot" aria-label="Email Valley Kickoff Soccer" href="mailto:valleykickoffsoccer@gmail.com"
+           style="left: 55%; top: 78%; width: 35%; height: 10%;"></a>
+      </div>
+
+      <footer class="footer">
+        <p>© <span id="year"></span> Valley Kickoff Soccer</p>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    function openPartyDetails() {
+      const details = document.getElementById('party-details');
+      if (!details) return;
+      details.hidden = false;
+      details.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    function closePartyDetails() {
+      const details = document.getElementById('party-details');
+      if (!details) return;
+      details.hidden = true;
+      document.getElementById('parties')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
